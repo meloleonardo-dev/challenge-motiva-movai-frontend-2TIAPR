@@ -991,14 +991,234 @@
 /* ---------- Sprint 2: listas ---------- */
 /* Dono: Vinicius. ListaOcorrencias e filtros. */
 
+.ocorrencias {
+  min-width: 0;
+}
+
+.ocorrencias-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+
+.ocorrencias-topo h3 {
+  margin: 0;
+}
+
+.ocorrencias-contagem {
+  color: var(--apagado);
+  font-weight: 500;
+}
+
+/* Os campos do filtro usam o .form-campo da seção "formulários". */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filtros .form-campo {
+  min-width: 140px;
+}
+
+.cartao-ocorrencia {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.ocorrencia-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  color: var(--apagado);
+  font-size: 0.88rem;
+}
+
+.ocorrencia-tipo {
+  color: var(--tinta);
+  font-size: 1rem;
+}
+
+.ocorrencia-descricao {
+  max-width: 70ch;
+}
+
+.ocorrencia-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.ocorrencia-status label {
+  color: var(--apagado);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.ocorrencia-status select {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--tinta);
+}
+
+.ocorrencia-status select:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+/* Etiqueta do status, ao lado do select. Sem amarelo (é a cor da "média"). */
+.status {
+  padding: 2px 9px;
+  border-radius: 4px;
+  background: var(--concreto);
+  color: var(--asfalto);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.status-atendimento {
+  background: #e6e9ee;
+}
+
+.status-resolvida {
+  background: var(--verde-claro);
+  color: var(--verde);
+}
+
+@media (max-width: 760px) {
+  .filtros {
+    width: 100%;
+  }
+
+  .filtros .form-campo {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
 /* fim: listas */
 
 /* ---------- Sprint 2: painel ---------- */
 /* Dono: Vinicius. PainelTrecho e alerta. */
 
+.painel-trecho {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--superficie);
+  box-shadow: 0 1px 2px rgb(35 39 43 / 6%), 0 6px 18px rgb(35 39 43 / 5%);
+}
+
+.painel-trecho-topo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.painel-trecho-topo h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.painel-trecho-meta {
+  color: var(--apagado);
+  font-size: 0.92rem;
+}
+
+/* Os blocos reaproveitam o Indicador (.ind) da Sprint 1, em fundo concreto
+   porque o painel já é um bloco branco. */
+.painel-indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.painel-indicadores .ind {
+  padding: 12px 14px;
+  background: var(--concreto);
+  box-shadow: none;
+}
+
+.painel-indicadores .ind-destaque {
+  background: var(--amarelo);
+}
+
+.painel-indicadores .ind-valor {
+  font-size: 2.2rem;
+}
+
+/* O tipo mais frequente é texto e pode ter empate: letra menor. */
+.painel-indicadores .ind:last-child .ind-valor {
+  font-size: 1.45rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.alerta {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--vermelho-claro);
+  color: var(--vermelho);
+  font-weight: 700;
+}
+
+.painel-trecho .vazio {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .painel-trecho {
+    padding: 16px;
+  }
+
+  .painel-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .painel-indicadores .ind:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
 /* fim: painel */
 
 /* ---------- Sprint 2: selo ---------- */
 /* Dono: Vinicius. Selo de gravidade. */
+
+/* Mesmo formato da etiqueta .tipo da Sprint 1 (A-07 c, alternativa C1). */
+.selo {
+  padding: 2px 9px;
+  border-radius: 4px;
+  background: var(--concreto);
+  color: var(--asfalto);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.selo-baixa {
+  background: #e6e9ee;
+  color: var(--asfalto);
+}
+
+.selo-media {
+  background: var(--amarelo-claro);
+  color: var(--amarelo-texto);
+}
+
+.selo-alta {
+  background: var(--vermelho);
+  color: #ffffff;
+}
 
 /* fim: selo */

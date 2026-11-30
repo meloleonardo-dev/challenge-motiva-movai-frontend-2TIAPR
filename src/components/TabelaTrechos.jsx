@@ -1,5 +1,8 @@
+import { analisarTrecho } from '../utils/analisarTrecho.js'
+
 // Leitura rápida de todos os trechos, calculada do estado.
-// Cada linha conta só as ocorrências daquele trecho.
+// Cada linha usa a mesma conta do painel (analisarTrecho), só com as
+// ocorrências daquele trecho.
 // Props: trechos (array), ocorrencias (array de todos os trechos).
 export default function TabelaTrechos({ trechos, ocorrencias }) {
   return (
@@ -21,9 +24,9 @@ export default function TabelaTrechos({ trechos, ocorrencias }) {
             </thead>
             <tbody>
               {trechos.map((trecho) => {
-                const doTrecho = ocorrencias.filter((o) => o.trechoId === trecho.id)
-                const pendentes = doTrecho.filter((o) => o.status !== 'resolvida')
-                const altas = pendentes.filter((o) => o.gravidade === 'alta').length
+                const resumo = analisarTrecho(
+                  ocorrencias.filter((ocorrencia) => ocorrencia.trechoId === trecho.id),
+                )
                 return (
                   <tr key={trecho.id}>
                     <td>
@@ -33,9 +36,12 @@ export default function TabelaTrechos({ trechos, ocorrencias }) {
                     <td className="tabela-km">
                       km {trecho.kmInicial} ao {trecho.kmFinal}
                     </td>
-                    <td>{doTrecho.length}</td>
-                    <td>{pendentes.length}</td>
-                    <td>{altas}</td>
+                    <td>{resumo.total}</td>
+                    <td>{resumo.pendentes}</td>
+                    <td className={resumo.alerta ? 'celula-atencao' : undefined}>
+                      {resumo.altasPendentes}
+                      {resumo.alerta && ' (alerta)'}
+                    </td>
                   </tr>
                 )
               })}

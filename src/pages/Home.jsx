@@ -1,17 +1,14 @@
 import Indicador from '../components/Indicador.jsx'
 import TabelaTrechos from '../components/TabelaTrechos.jsx'
 import { cicloOcorrencia, plataforma } from '../data/plataforma.js'
+import { analisarTrecho } from '../utils/analisarTrecho.js'
 
 // Sprint 2: o Início é um resumo GERAL da operação, então recebe todos os
 // trechos e todas as ocorrências. O isolamento por trecho vale para a tela
 // Ocorrências (painel e histórico do trecho atual).
 export default function Home({ trechos, ocorrencias, onNavegar }) {
-  const pendentes = ocorrencias.filter((o) => o.status !== 'resolvida')
-  const geral = {
-    total: ocorrencias.length,
-    pendentes: pendentes.length,
-    altasPendentes: pendentes.filter((o) => o.gravidade === 'alta').length,
-  }
+  // A mesma conta do painel do trecho, aplicada a todas as ocorrências.
+  const geral = analisarTrecho(ocorrencias)
 
   // Os números saem do estado, não ficam escritos soltos na tela.
   const indicadores = [
