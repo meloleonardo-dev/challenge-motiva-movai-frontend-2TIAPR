@@ -7,8 +7,8 @@ export default function Dashboard() {
   return (
     <section>
       <CabecalhoPagina titulo="Dashboard">
-        Os mesmos gráficos do Início, isolados. Eles leem um recorte simulado de 31
-        relatos feitos em outubro, que não é a contagem dos trechos da Consulta.
+        Recorte simulado da Sprint 1: estes gráficos leem 31 relatos de exemplo de
+        outubro e não leem os trechos e ocorrências cadastrados na tela Ocorrências.
       </CabecalhoPagina>
       <PainelGraficos />
     </section>
