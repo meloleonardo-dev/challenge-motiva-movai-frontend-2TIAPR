@@ -1,20 +1,24 @@
 import Indicador from '../components/Indicador.jsx'
-import PainelGraficos from '../components/PainelGraficos.jsx'
 import TabelaTrechos from '../components/TabelaTrechos.jsx'
 import { cicloOcorrencia, plataforma } from '../data/plataforma.js'
-import { relatosPorTipo } from '../data/resumoDashboard.js'
-import { somar } from '../utils/formatar.js'
 
-export default function Home({ trechos, interacoes, onNavegar }) {
-  const emAtencao = trechos.filter((trecho) => trecho.atencao).length
-  const relatosRecorte = somar(relatosPorTipo.valores)
+// Sprint 2: o Início é um resumo GERAL da operação, então recebe todos os
+// trechos e todas as ocorrências. O isolamento por trecho vale para a tela
+// Ocorrências (painel e histórico do trecho atual).
+export default function Home({ trechos, ocorrencias, onNavegar }) {
+  const pendentes = ocorrencias.filter((o) => o.status !== 'resolvida')
+  const geral = {
+    total: ocorrencias.length,
+    pendentes: pendentes.length,
+    altasPendentes: pendentes.filter((o) => o.gravidade === 'alta').length,
+  }
 
-  // Os números saem dos arrays, não ficam escritos soltos na tela.
+  // Os números saem do estado, não ficam escritos soltos na tela.
   const indicadores = [
-    { id: 'trechos', rotulo: 'Trechos acompanhados', valor: trechos.length, detalhe: 'na tela de Consultas' },
-    { id: 'atencao', rotulo: 'Em atenção', valor: emAtencao, detalhe: 'com ocorrência em andamento', destaque: true },
-    { id: 'comandos', rotulo: 'Comandos simulados', valor: interacoes.length, detalhe: 'no histórico de Interações' },
-    { id: 'recorte', rotulo: 'Relatos no recorte', valor: relatosRecorte, detalhe: 'outubro, dados simulados' },
+    { id: 'trechos', rotulo: 'Trechos cadastrados', valor: trechos.length, detalhe: 'na tela de Ocorrências' },
+    { id: 'ocorrencias', rotulo: 'Ocorrências registradas', valor: geral.total, detalhe: 'somando todos os trechos' },
+    { id: 'pendentes', rotulo: 'Sem resolver', valor: geral.pendentes, detalhe: 'abertas ou em atendimento' },
+    { id: 'altas', rotulo: 'Altas sem resolver', valor: geral.altasPendentes, detalhe: 'gravidade alta, ainda pendentes', destaque: true },
   ]
 
   return (
@@ -33,8 +37,8 @@ export default function Home({ trechos, interacoes, onNavegar }) {
           </div>
 
           <p className="acoes">
-            <button type="button" className="botao" onClick={() => onNavegar('consultas')}>
-              Consultar trechos
+            <button type="button" className="botao" onClick={() => onNavegar('ocorrencias')}>
+              Registrar ocorrências
             </button>
             <button
               type="button"
@@ -73,8 +77,7 @@ export default function Home({ trechos, interacoes, onNavegar }) {
         ))}
       </dl>
 
-      <PainelGraficos />
-      <TabelaTrechos trechos={trechos} />
+      <TabelaTrechos trechos={trechos} ocorrencias={ocorrencias} />
     </section>
   )
 }

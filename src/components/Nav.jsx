@@ -2,7 +2,7 @@
 // rotulo é o texto do botão.
 const itens = [
   { id: 'inicio', rotulo: 'Início' },
-  { id: 'consultas', rotulo: 'Consultas' },
+  { id: 'ocorrencias', rotulo: 'Ocorrências' },
   { id: 'interacoes', rotulo: 'Interações' },
   { id: 'dashboard', rotulo: 'Dashboard' },
 ]

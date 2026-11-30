@@ -1,5 +1,5 @@
 // Recorte simulado de outubro: relatos feitos por Agentes de Inspeção.
-// Não é a contagem dos cinco trechos da Consulta. Os números são de exemplo
+// Não é a contagem dos trechos cadastrados. Os números são de exemplo
 // e o README explica o que cada gráfico mede.
 //
 // Ponto de extensão: um objeto por gráfico novo, com uma linha no README

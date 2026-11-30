@@ -1,7 +1,7 @@
 // Histórico simulado. O agente de voz ainda não existe.
 // Cada item é um comando que o Agente de Inspeção teria falado, com data
 // e uma resposta escrita à mão. Nenhum microfone, API ou modelo é usado.
-// Todo comando aponta para um trecho que aparece na tela de Consultas.
+// Todo comando aponta para uma rodovia dos trechos de exemplo (dadosIniciais.js).
 // O array já está do mais recente para o mais antigo.
 // tipo: relato, confirmação, atualização, encerramento ou falha de entendimento.
 export const interacoes = [

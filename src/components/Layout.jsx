@@ -13,7 +13,8 @@ export default function Layout({ children, paginaAtual, onNavegar }) {
         />
         <Nav paginaAtual={paginaAtual} onNavegar={onNavegar} />
         <p className="lateral-nota">
-          Sprint 1: os dados são simulados e o agente de voz ainda não existe.
+          Sprint 2: trechos e ocorrências ficam salvos neste navegador. Interações e
+          Dashboard seguem simulados, e o agente de voz ainda não existe.
         </p>
       </aside>
       <main className="miolo">{children}</main>

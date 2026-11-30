@@ -509,8 +509,7 @@
   font-size: 0.85rem;
 }
 
-.tabela-km,
-.tabela-data {
+.tabela-km {
   white-space: nowrap;
 }
 
@@ -576,44 +575,6 @@
   gap: 8px 24px;
   align-items: center;
   padding: 16px 20px;
-}
-
-.cartao-trecho {
-  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr) auto;
-}
-
-.cartao-titulo {
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-
-.cartao-meta {
-  color: var(--apagado);
-  font-size: 0.92rem;
-}
-
-.cartao-data {
-  text-align: right;
-}
-
-.situacao {
-  color: var(--tinta);
-}
-
-.situacao-rotulo {
-  display: block;
-  width: fit-content;
-  margin-bottom: 4px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: var(--amarelo-claro);
-  color: var(--amarelo-texto);
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.situacao-atencao {
-  font-weight: 600;
 }
 
 /* Interações */
@@ -701,16 +662,6 @@
 
   .indicadores {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .cartao-trecho {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .cartao-trecho .situacao,
-  .cartao-trecho .cartao-data {
-    grid-column: 2;
-    text-align: left;
   }
 }
 
